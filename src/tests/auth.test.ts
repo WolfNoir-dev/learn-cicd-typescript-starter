@@ -4,7 +4,7 @@ import { IncomingHttpHeaders } from "http";
 
 describe("getAPIKey", () => {
   test("should return api key for correct headers", () => {
-    let headers: IncomingHttpHeaders = {
+    const headers: IncomingHttpHeaders = {
       authorization: "ApiKey xxxyyyzzz",
     };
     const result = getAPIKey(headers);
@@ -13,7 +13,7 @@ describe("getAPIKey", () => {
   });
 
   test("should return null when authorization header is in wrong format", () => {
-    let headers: IncomingHttpHeaders = {
+    const headers: IncomingHttpHeaders = {
       authorization: "Wrong format",
     };
     const result = getAPIKey(headers);
@@ -22,7 +22,7 @@ describe("getAPIKey", () => {
   });
 
   test("should return null when authorization header is not provided", () => {
-    let headers: IncomingHttpHeaders = {};
+    const headers: IncomingHttpHeaders = {};
     const result = getAPIKey(headers);
 
     expect(result).toBeNull();
