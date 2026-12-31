@@ -3,28 +3,28 @@ import { getAPIKey } from "../api/auth.js";
 import { IncomingHttpHeaders } from "http";
 
 describe("getAPIKey", () => {
-    test("should return api key for correct headers", () => {
-        let headers: IncomingHttpHeaders = {
-            authorization: "ApiKey xxxyyyzzz",
-        };
-        const result = getAPIKey(headers);
+  test("should return api key for correct headers", () => {
+    const headers: IncomingHttpHeaders = {
+      authorization: "ApiKey xxxyyyzzz",
+    };
+    const result = getAPIKey(headers);
 
-        expect(result).toBe("xxxyyyzzz")
-    });
+    expect(result).toBe("xxxyyyzzz");
+  });
 
-    test("should return null when authorization header is in wrong format", () => {
-        let headers: IncomingHttpHeaders = {
-            authorization: "Wrong format",
-        };
-        const result = getAPIKey(headers);
+  test("should return null when authorization header is in wrong format", () => {
+    const headers: IncomingHttpHeaders = {
+      authorization: "Wrong format",
+    };
+    const result = getAPIKey(headers);
 
-        expect(result).toBeNull();
-    });
+    expect(result).toBeNull();
+  });
 
-    test("should return null when authorization header is not provided", () => {
-        let headers: IncomingHttpHeaders = {};
-        const result = getAPIKey(headers);
+  test("should return null when authorization header is not provided", () => {
+    const headers: IncomingHttpHeaders = {};
+    const result = getAPIKey(headers);
 
-        expect(result).toBeNull();
-    });
-})
+    expect(result).toBeNull();
+  });
+});
